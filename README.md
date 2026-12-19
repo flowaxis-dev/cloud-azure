@@ -1,2 +1,13 @@
-# cloud-azure
-Azure cloud provider workflows
+# Azure Container Registry digest binding preview
+
+Offline checks for a narrow Azure Container Registry image path. Hash the original bytes of one OCI manifest, then compare the exact destination and approved digest with a simulated registry readback. These checks cover the reference and digest only. No registry authentication, signature, layer verification, push or deployment is implemented.
+
+From the repository root run
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+Tests cover immutable references, substitution, changed bytes and invalid paths. See [roadmap](roadmap.md) and [progress](docs/progress.md). No Core route or major release is available.
+
+[Registry reference format](https://learn.microsoft.com/en-us/azure/container-registry/container-registry-concepts).
